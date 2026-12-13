@@ -1,10 +1,20 @@
-{ pkgs, ... }: {
+{ inputs, pkgs, ... }: {
   services.displayManager.ly.enable = true;
   services.udisks2.enable = true;
   services.gvfs.enable = true;
 
   programs.firefox.enable = true;
   programs.niri.enable = true;
+
+  xdg.portal = {
+    extraPortals = [
+      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+    ];
+    config.niri."org.freedesktop.impl.portal.FileChooser" = [
+      "luciole"
+      "gtk"
+    ];
+  };
 
   security.rtkit.enable = true;
 

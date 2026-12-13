@@ -1,10 +1,14 @@
 { ... }: {
   services.xserver.videoDrivers = [ "nvidia" ];
 
-  # Keep the desktop adapter on conservative BlueZ defaults. The experimental
-  # settings used by scrappy are intentionally host-specific.
+  boot.kernelParams = [
+    "nvidia.NVreg_EnableGpuFirmware=0"
+    "pcie_aspm=off"
+  ];
+
+  # Expose Bluetooth battery information while keeping fast-connect mode off.
   hardware.bluetooth.settings.General = {
-    Experimental = false;
+    Experimental = true;
     FastConnectable = false;
   };
 
@@ -19,7 +23,7 @@
   '';
 
   hardware.nvidia = {
-    open = true;
+    open = false;
     modesetting.enable = true;
     nvidiaSettings = true;
   };

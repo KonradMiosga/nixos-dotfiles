@@ -1,5 +1,6 @@
-{ ... }: {
+{ inputs, ... }: {
   imports = [
+    inputs.luciole.homeModules.default
     ./modules/home/core.nix
     ./modules/home/cursor.nix
     ./modules/home/git.nix
@@ -12,4 +13,6 @@
     ./modules/home/yazi.nix
     ./modules/home/zathura.nix
   ];
+
+  programs.luciole.enable = true;
 }

@@ -19,7 +19,6 @@
     libtool
     localsend
     tmux
-    nautilus
     nixfmt
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
     nodejs

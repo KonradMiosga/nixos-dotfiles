@@ -19,6 +19,23 @@ input {
 
     focus-follows-mouse max-scroll-amount="0%"
 }
+output "DP-1" {
+  mode "1920x1080@60.000"
+  position x=-1920 y=0
+}
+
+
+output "DP-2" {
+  mode "1920x1080@60.000"
+  position x=0 y=0
+  focus-at-startup
+}
+
+// workspace "1" { }
+// workspace "2" { }
+// workspace "3" { }
+// workspace "4" { }
+// workspace "5" { }
 
 cursor {
     xcursor-size 24
@@ -29,11 +46,6 @@ gestures {
     hot-corners { off; }
 }
 
-workspace "1" { }
-workspace "2" { }
-workspace "3" { }
-workspace "4" { }
-workspace "5" { }
 
 layout {
     gaps 5
@@ -41,10 +53,10 @@ layout {
     always-center-single-column
 
     preset-column-widths {
-        // proportion 0.33333
+        proportion 0.33333
         proportion 0.5
-        // proportion 0.66667
-        proportion 1.0
+        proportion 0.66667
+        // proportion 1.0
     }
 
     // default-column-width { proportion 0.66667; }
@@ -81,11 +93,6 @@ window-rule {
     open-floating true
 }
 
-window-rule {
-    match app-id=r#"^org\.gnome\.Nautilus$"#
-    open-floating true
-}
-
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
@@ -96,7 +103,7 @@ binds {
     Mod+Escape hotkey-overlay-title="Open Noctalia Session Menu" {
         spawn "noctalia" "msg" "panel-toggle" "session";
     }
-    Mod+E hotkey-overlay-title="Open Nautilus" { spawn "nautilus"; }
+    Mod+E hotkey-overlay-title="Open Luciole" { spawn "luciole"; }
     Mod+Shift+B hotkey-overlay-title="Open Chrome" { spawn "google-chrome-stable"; }
     Mod+Shift+Alt+B hotkey-overlay-title="Open Chrome incognito" { spawn "google-chrome-stable" "--incognito"; }
 

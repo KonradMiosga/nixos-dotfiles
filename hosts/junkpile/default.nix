@@ -10,10 +10,11 @@
 
   networking.hostName = "junkpile";
 
-  hardware.logitech.wireless = {
-    enable = true;
-    enableGraphical = true;
-  };
+  # Noctalia uses UPower to display batteries exposed by input devices.
+  services.upower.enable = true;
+
+  hardware.logitech.wireless.enable = true;
+  programs.solaar.enable = true;
 
   programs.steam.enable = true;
 

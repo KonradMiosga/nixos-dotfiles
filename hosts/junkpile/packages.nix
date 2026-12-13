@@ -1,6 +1,6 @@
-{ inputs, pkgs, ... }: {
+{ pkgs, ... }: {
   home.packages = with pkgs; [
-    inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.bootdev-cli
+    bootdev-cli
     calibre
     go
     helix

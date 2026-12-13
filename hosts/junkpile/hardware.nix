@@ -1,4 +1,4 @@
-{ ... }: {
+{ pkgs, ... }: {
   services.xserver.videoDrivers = [ "nvidia" ];
 
   boot.kernelParams = [
@@ -26,6 +26,20 @@
     open = false;
     modesetting.enable = true;
     nvidiaSettings = true;
+  };
+
+  systemd.services.nvidia-gpu-tuning = {
+    description = "Apply conservative NVIDIA GPU limits";
+    wantedBy = [ "graphical.target" ];
+    after = [ "display-manager.service" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = ''
+      ${pkgs.nvidia_x11.bin}/bin/nvidia-smi -pl 150
+      ${pkgs.nvidia_x11.bin}/bin/nvidia-smi -lgc 1500,1500
+    '';
   };
 
   hardware.graphics = {

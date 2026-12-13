@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ config, ... }: {
   services.xserver.videoDrivers = [ "nvidia" ];
 
   boot.kernelParams = [
@@ -37,8 +37,8 @@
       RemainAfterExit = true;
     };
     script = ''
-      ${pkgs.nvidia_x11.bin}/bin/nvidia-smi -pl 150
-      ${pkgs.nvidia_x11.bin}/bin/nvidia-smi -lgc 1500,1500
+      ${config.hardware.nvidia.package.bin}/bin/nvidia-smi -pl 150
+      ${config.hardware.nvidia.package.bin}/bin/nvidia-smi -lgc 1500,1500
     '';
   };
 
